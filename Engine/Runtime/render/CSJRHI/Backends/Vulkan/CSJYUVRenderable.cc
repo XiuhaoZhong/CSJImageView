@@ -105,7 +105,7 @@ void CSJYUVRenderable::onResize(uint32_t width, uint32_t height) {
 }
 
 void CSJYUVRenderable::unInit() {
-    std::cout << "CSJImageRenderable::unInit()" << std::endl;
+    std::cout << "CSJYUVRenderable::unInit()" << std::endl;
     // Destroy graphics pipeline resources
     if (m_yuvPipeline) {
         vkDestroyPipeline(m_device, m_yuvPipeline, nullptr);
