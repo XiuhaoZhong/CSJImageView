@@ -83,11 +83,6 @@ bool CSJUIPassImpl::initForVulkan(CSJUIPassContext *context) {
         return false;
     }
 
-    // create ImGui context.
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGui::StyleColorsDark();
-
     // initialize GLFW backend.
     /**
      * There is a crash due to the m_pWindow is null, I don't handle it when the uipass initialize. 2026-11-27.
