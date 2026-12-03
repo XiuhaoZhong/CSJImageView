@@ -78,6 +78,28 @@ void CSJPostProcessRenderable::render(void *commandHandle, float timeStamp) {
                             0,                                 // dynamic offset count
                             nullptr);                          // dynamic offsets
 
+    VkExtent2D curExtent = renderer->getSwapchainExtent();
+
+    bool renderInEngineArea = true;
+    std::array<uint32_t, 4> renderRect = {0, 0, curExtent.width, curExtent.height};
+    if (renderInEngineArea) {
+        renderRect = renderer->getViewport();
+    }
+
+    VkViewport viewport{};
+    viewport.x        = renderRect[0];
+    viewport.y        = renderRect[1];
+    viewport.width    = renderRect[2];
+    viewport.height   = renderRect[3];
+    viewport.minDepth = 0.0f;
+    viewport.maxDepth = 1.0f;
+    vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
+
+    VkRect2D scissor{};
+    scissor.offset = {(int32_t)renderRect[0], (int32_t)renderRect[1]};
+    scissor.extent = {renderRect[2], renderRect[3]};
+    vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
+
     // 3. Draw a full-screen quad (6 vertices = 2 triangles)
     vkCmdDraw(commandBuffer, 6, 1, 0, 0);
 

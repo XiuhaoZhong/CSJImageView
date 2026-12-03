@@ -131,6 +131,10 @@ void CSJVulkanRenderer::setPostProcessEffect(CSJEffectParams effectParams) {
     postProcessRenderable->setEffectParam(effectParams);
 }
 
+void CSJVulkanRenderer::setRenderRect(std::array<uint32_t, 4> size) {
+    m_renderRect = size;
+}
+
 std::string CSJVulkanRenderer::GetBackendName() const {
     return std::string();
 }
@@ -657,7 +661,7 @@ void CSJVulkanRenderer::createRenderPass() {
     VkAttachmentDescription colorAttachment{};
     colorAttachment.format          = m_swapchain_image_format;
     colorAttachment.samples         = VK_SAMPLE_COUNT_1_BIT;
-    colorAttachment.loadOp          = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+    colorAttachment.loadOp          = VK_ATTACHMENT_LOAD_OP_CLEAR;
     colorAttachment.storeOp         = VK_ATTACHMENT_STORE_OP_STORE;
     colorAttachment.stencilLoadOp   = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
     colorAttachment.stencilStoreOp  = VK_ATTACHMENT_STORE_OP_DONT_CARE;
@@ -773,7 +777,7 @@ void CSJVulkanRenderer::recordCommandBuffer(VkCommandBuffer commandBuffer, uint3
     offscreenRenderPassInfo.renderArea.offset = {0, 0};
     offscreenRenderPassInfo.renderArea.extent = m_swapchain_extent;
 
-    VkClearValue clearColor                 = {{1.0f, 0.1f, 0.1f, 1.0f}};
+    VkClearValue clearColor                 = {{0.0f, 0.0f, 0.0f, 1.0f}};
     offscreenRenderPassInfo.clearValueCount = 1;
     offscreenRenderPassInfo.pClearValues    = &clearColor;
 
@@ -815,7 +819,8 @@ void CSJVulkanRenderer::recordCommandBuffer(VkCommandBuffer commandBuffer, uint3
         m_postProcessRenderable->render(nullptr, 0.0);
     }
 
-    if (m_pUIPass) {
+    bool skip_uipass = false;
+    if (m_pUIPass && !skip_uipass) {
         m_pUIPass->render(static_cast<void *>(commandBuffer));
     }
 

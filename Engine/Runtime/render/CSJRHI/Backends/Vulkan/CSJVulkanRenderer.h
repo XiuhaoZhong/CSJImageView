@@ -61,6 +61,7 @@ public:
     void DestroyTexture(uint32_t textureId) override;
     void UpdateTexture(uint32_t textureId, const void* data) override;
     void setPostProcessEffect(CSJEffectParams effect) override;
+    void setRenderRect(std::array<uint32_t, 4> size) override;
     std::string GetBackendName() const override;
     float GetLastFrameTime() const override;
     const CSJRendererCapabilities& GetCapabilities() const override;
@@ -138,6 +139,10 @@ public:
         return m_windowHeight;
     }
 
+    std::array<uint32_t, 4> getViewport() const {
+        return m_renderRect;
+    }
+
 protected:
     void initVulkan();
 
@@ -206,6 +211,7 @@ private:
     int   m_windowWidth = 0;
     int   m_windowHeight = 0;
     bool  m_bNeedRecreateSwapChain = false;
+    std::array<uint32_t, 4> m_renderRect{};
     VkImageLayout m_offscreenLayout = VK_IMAGE_LAYOUT_UNDEFINED;
     VkInstance  m_VkInstance{nullptr};
     
