@@ -26,6 +26,8 @@ public:
 
     void tick(float timeStamp);
 
+    void updateViewPort(std::array<uint32_t, 4> viewport);
+
 private:
     CSJRendererLoader m_renderLoader;
     csjrhi::ICSJRenderer* m_pRenderer;

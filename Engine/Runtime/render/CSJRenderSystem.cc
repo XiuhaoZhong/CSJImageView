@@ -66,4 +66,12 @@ void CSJRenderSystem::tick(float timeStamp) {
     m_pRenderer->Render(timeStamp);
 }
 
+void CSJRenderSystem::updateViewPort(std::array<uint32_t, 4> viewport) {
+    if (!m_pRenderer) {
+        return ;
+    }
+
+    m_pRenderer->setRenderRect(viewport);
+}
+
 } // namespace csjruntime

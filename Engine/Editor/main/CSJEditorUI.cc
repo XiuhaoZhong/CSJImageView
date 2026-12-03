@@ -224,25 +224,46 @@ void CSJEditorUI::DrawDockHost(float windowWidth, float windowHeight)
 void CSJEditorUI::DrawPanels() {
     if (m_worldObjectsOpen) {
         ImGui::Begin("World Objects", &m_worldObjectsOpen);
-        ImGui::TextUnformatted("World object list");
         ImGui::End();
     }
 
     if (m_gameEngineOpen) {
         ImGui::Begin("Game Engine", &m_gameEngineOpen, ImGuiWindowFlags_NoBackground);
-        ImGui::TextUnformatted("Scene and game view");
+
+        /**
+         * The next code can computer the window area except toolbar, title bar and so on,
+         * if use the area to render content, there will be paddings on the four direction(
+         * left, top, right and bottom).
+         */
+        // ImVec2 panelSizeMax = ImGui::GetWindowContentRegionMax();
+        // ImVec2 panelSizeMin = ImGui::GetWindowContentRegionMin();
+
+        // ImVec2 contentMin = ImGui::GetWindowContentRegionMin();
+        // ImVec2 renderPos = {panelPos.x + contentMin.x, panelPos.y + contentMin.y};
+        // ImVec2 renderSize = {panelSizeMax.x - panelSizeMin.x, panelSizeMax.y - panelSizeMin.y};
+
+        ImVec2 panelPos = ImGui::GetWindowPos();
+        ImVec2 panelSize = ImGui::GetWindowSize();
+
+        ImGuiIO& io = ImGui::GetIO();
+
+        std::array<uint32_t, 4> viewPort = {static_cast<unsigned int>(panelPos.x * io.DisplayFramebufferScale.x),
+                                            static_cast<unsigned int>(panelPos.y * io.DisplayFramebufferScale.y),
+                                            static_cast<unsigned int>(panelSize.x * io.DisplayFramebufferScale.x),
+                                            static_cast<unsigned int>(panelSize.y * io.DisplayFramebufferScale.y)};
+
+        m_pUiInfo->render_system->updateViewPort(viewPort);
+
         ImGui::End();
     }
 
     if (m_fileContentOpen) {
         ImGui::Begin("File Content", &m_fileContentOpen);
-        ImGui::TextUnformatted("Selected object contents");
         ImGui::End();
     }
 
     if (m_componentsDetailsOpen) {
         ImGui::Begin("Components Details", &m_componentsDetailsOpen);
-        ImGui::TextUnformatted("Selected object details");
         ImGui::End();
     }
 }

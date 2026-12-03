@@ -85,6 +85,8 @@ public:
      */
     virtual void setPostProcessEffect(CSJEffectParams effectParam) = 0;
 
+    virtual void setRenderRect(std::array<uint32_t, 4> size) = 0;
+
     /**
      * @brief Get the backends name("Vulkan", "DirectX 11", "Metal", etc.), 
      *        for performance and debugging.
